@@ -1,0 +1,83 @@
+ attr_id |   attr_name   | data_type |             descr              
+---------+---------------+-----------+--------------------------------
+       1 | city          | text      | Город подключения
+       2 | device        | text      | Тип устройства
+       3 | data_gb       | integer   | Пакет мобильного интернета, ГБ
+       4 | contract_date | date      | Дата заключения договора
+       5 | roaming       | boolean   | Подключён роуминг
+(5 rows)
+
+   attr_name   | filled 
+---------------+--------
+ city          |  23191
+ contract_date |  20737
+ data_gb       |  15572
+ device        |  18179
+ roaming       |  13029
+(5 rows)
+
+ cust_id |  cname   | tariff |       city       |    device     | data_gb | contract_date | roaming 
+---------+----------+--------+------------------+---------------+---------+---------------+---------
+   28281 | Aahan    | Middle | Samara           | feature phone |      20 | 2021-09-18    | t
+   28282 | Aala     | Maxi   | Kazan            | tablet        |      50 | 2019-05-31    | t
+   28283 | Aaleahya | Mini   | Kazan            | modem         |     100 |               | f
+   28284 | Aaleyah  | Mini   | Yekaterinburg    | feature phone |      20 | 2019-09-25    | 
+   28285 | Aalijah  | Middle |                  | smartphone    |     100 | 2017-05-27    | 
+   28286 | Aaliyah  | Mini   | Yekaterinburg    | smartphone    |         | 2020-01-02    | 
+   28287 | Aaliyah  | Middle | Novosibirsk      | feature phone |         | 2015-11-22    | 
+   28288 | Aamori   | Mini   | Saint Petersburg | smartphone    |     100 | 2021-02-23    | f
+   28289 | Aanjay   | Mini   | Novosibirsk      | feature phone |       5 | 2018-04-23    | 
+   28290 | Aaralyn  | Mini   | Kazan            |               |       5 | 2021-09-07    | 
+(10 rows)
+
+ view_rows | custs_with_attrs 
+-----------+------------------
+     25861 |            25861
+(1 row)
+
+ tariff | data_gb | count 
+--------+---------+-------
+ Maxi   |       5 |   791
+ Maxi   |      10 |   844
+ Maxi   |      20 |   785
+ Maxi   |      50 |   830
+ Maxi   |     100 |   739
+ Middle |       5 |  1540
+ Middle |      10 |  1552
+ Middle |      20 |  1532
+ Middle |      50 |  1586
+ Middle |     100 |  1500
+ Mini   |       5 |   781
+ Mini   |      10 |   760
+ Mini   |      20 |   775
+ Mini   |      50 |   766
+ Mini   |     100 |   791
+(15 rows)
+
+CALL
+CALL
+ cust_id | data_gb | roaming 
+---------+---------+---------
+   28282 |      50 | t
+(1 row)
+
+CALL
+CALL
+ cust_id | cname |   attr_name   | data_type |   value    
+---------+-------+---------------+-----------+------------
+   28282 | Aala  | city          | text      | Kazan
+   28282 | Aala  | contract_date | date      | 2019-05-31
+   28282 | Aala  | data_gb       | integer   | 50
+   28282 | Aala  | device        | text      | tablet
+   28282 | Aala  | loyalty_level | integer   | 3
+   28282 | Aala  | roaming       | boolean   | true
+(6 rows)
+
+psql:/Users/tesk/Desktop/telecomm/new/task3/03_demo.sql:32: NOTICE:  Ожидаемая ошибка: Значение "много" не подходит для атрибута "data_gb" типа integer
+DO
+psql:/Users/tesk/Desktop/telecomm/new/task3/03_demo.sql:34: NOTICE:  Ожидаемая ошибка: Атрибут "no_such_attr" не найден
+DO
+psql:/Users/tesk/Desktop/telecomm/new/task3/03_demo.sql:36: NOTICE:  Ожидаемая ошибка: Атрибут "city" уже существует
+DO
+psql:/Users/tesk/Desktop/telecomm/new/task3/03_demo.sql:38: NOTICE:  Ожидаемая ошибка: Недопустимое имя "weight" или тип "float" (типы: text, integer, numeric, date, boolean)
+DO

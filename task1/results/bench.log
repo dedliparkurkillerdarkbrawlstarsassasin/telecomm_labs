@@ -1,0 +1,104 @@
+TRUNCATE TABLE
+Timing is on.
+psql:/Users/tesk/Desktop/telecomm/new/task1/02_bench.sql:6: NOTICE:  generate_calls_arr n=50000 rep=1: gen 233 ms, totals 132 ms
+CALL
+Time: 366.753 ms
+psql:/Users/tesk/Desktop/telecomm/new/task1/02_bench.sql:7: NOTICE:  generate_calls_arr n=50000 rep=2: gen 269 ms, totals 131 ms
+CALL
+Time: 402.480 ms
+psql:/Users/tesk/Desktop/telecomm/new/task1/02_bench.sql:8: NOTICE:  generate_calls_arr n=50000 rep=3: gen 265 ms, totals 132 ms
+CALL
+Time: 399.748 ms
+psql:/Users/tesk/Desktop/telecomm/new/task1/02_bench.sql:9: NOTICE:  generate_calls_arr n=100000 rep=1: gen 534 ms, totals 168 ms
+CALL
+Time: 704.995 ms
+psql:/Users/tesk/Desktop/telecomm/new/task1/02_bench.sql:10: NOTICE:  generate_calls_arr n=100000 rep=2: gen 512 ms, totals 165 ms
+CALL
+Time: 681.201 ms
+psql:/Users/tesk/Desktop/telecomm/new/task1/02_bench.sql:11: NOTICE:  generate_calls_arr n=100000 rep=3: gen 528 ms, totals 150 ms
+CALL
+Time: 681.025 ms
+psql:/Users/tesk/Desktop/telecomm/new/task1/02_bench.sql:12: NOTICE:  generate_calls_arr n=200000 rep=1: gen 1091 ms, totals 210 ms
+CALL
+Time: 1306.660 ms (00:01.307)
+psql:/Users/tesk/Desktop/telecomm/new/task1/02_bench.sql:13: NOTICE:  generate_calls_arr n=200000 rep=2: gen 1044 ms, totals 209 ms
+CALL
+Time: 1257.668 ms (00:01.258)
+psql:/Users/tesk/Desktop/telecomm/new/task1/02_bench.sql:14: NOTICE:  generate_calls_arr n=200000 rep=3: gen 927 ms, totals 214 ms
+CALL
+Time: 1146.731 ms (00:01.147)
+psql:/Users/tesk/Desktop/telecomm/new/task1/02_bench.sql:15: NOTICE:  generate_calls_arr n=500000 rep=1: gen 2281 ms, totals 365 ms
+CALL
+Time: 2656.552 ms (00:02.657)
+psql:/Users/tesk/Desktop/telecomm/new/task1/02_bench.sql:16: NOTICE:  generate_calls_arr n=500000 rep=2: gen 2298 ms, totals 516 ms
+CALL
+Time: 2837.058 ms (00:02.837)
+psql:/Users/tesk/Desktop/telecomm/new/task1/02_bench.sql:17: NOTICE:  generate_calls_arr n=500000 rep=3: gen 2308 ms, totals 360 ms
+CALL
+Time: 2676.716 ms (00:02.677)
+psql:/Users/tesk/Desktop/telecomm/new/task1/02_bench.sql:18: NOTICE:  generate_calls_arr n=1000000 rep=1: gen 4642 ms, totals 581 ms
+CALL
+Time: 5236.361 ms (00:05.236)
+psql:/Users/tesk/Desktop/telecomm/new/task1/02_bench.sql:19: NOTICE:  generate_calls_arr n=1000000 rep=2: gen 4667 ms, totals 575 ms
+CALL
+Time: 5254.820 ms (00:05.255)
+psql:/Users/tesk/Desktop/telecomm/new/task1/02_bench.sql:20: NOTICE:  generate_calls_arr n=1000000 rep=3: gen 4618 ms, totals 580 ms
+CALL
+Time: 5211.267 ms (00:05.211)
+psql:/Users/tesk/Desktop/telecomm/new/task1/02_bench.sql:21: NOTICE:  Count = 25893
+psql:/Users/tesk/Desktop/telecomm/new/task1/02_bench.sql:21: NOTICE:  generate_calls_3 n=50000 rep=1: gen 7622 ms, totals 121 ms
+CALL
+Time: 7747.217 ms (00:07.747)
+psql:/Users/tesk/Desktop/telecomm/new/task1/02_bench.sql:22: NOTICE:  Count = 25893
+psql:/Users/tesk/Desktop/telecomm/new/task1/02_bench.sql:22: NOTICE:  generate_calls_3 n=100000 rep=1: gen 15423 ms, totals 154 ms
+CALL
+Time: 15568.096 ms (00:15.568)
+psql:/Users/tesk/Desktop/telecomm/new/task1/02_bench.sql:23: NOTICE:  Count = 25893
+psql:/Users/tesk/Desktop/telecomm/new/task1/02_bench.sql:23: NOTICE:  generate_calls_3 n=200000 rep=1: gen 31249 ms, totals 300 ms
+CALL
+Time: 31528.267 ms (00:31.528)
+psql:/Users/tesk/Desktop/telecomm/new/task1/02_bench.sql:24: NOTICE:  Count = 25893
+psql:/Users/tesk/Desktop/telecomm/new/task1/02_bench.sql:24: NOTICE:  generate_calls_3 n=500000 rep=1: gen 76728 ms, totals 539 ms
+CALL
+Time: 77283.619 ms (01:17.284)
+psql:/Users/tesk/Desktop/telecomm/new/task1/02_bench.sql:25: NOTICE:  Count = 25893
+psql:/Users/tesk/Desktop/telecomm/new/task1/02_bench.sql:25: NOTICE:  generate_calls_3 n=1000000 rep=1: gen 153820 ms, totals 882 ms
+CALL
+Time: 154741.794 ms (02:34.742)
+psql:/Users/tesk/Desktop/telecomm/new/task1/02_bench.sql:26: NOTICE:  generate_calls n=50000 rep=1: gen 57770 ms, totals 142 ms
+CALL
+Time: 57915.674 ms (00:57.916)
+psql:/Users/tesk/Desktop/telecomm/new/task1/02_bench.sql:27: NOTICE:  generate_calls_2 n=50000 rep=1: gen 57699 ms, totals 152 ms
+CALL
+Time: 57852.410 ms (00:57.852)
+psql:/Users/tesk/Desktop/telecomm/new/task1/02_bench.sql:28: NOTICE:  generate_calls n=100000 rep=1: gen 116996 ms, totals 208 ms
+CALL
+Time: 117206.727 ms (01:57.207)
+psql:/Users/tesk/Desktop/telecomm/new/task1/02_bench.sql:29: NOTICE:  generate_calls_2 n=100000 rep=1: gen 116211 ms, totals 196 ms
+CALL
+Time: 116410.537 ms (01:56.411)
+psql:/Users/tesk/Desktop/telecomm/new/task1/02_bench.sql:30: NOTICE:  generate_calls n=200000 rep=1: gen 232881 ms, totals 286 ms
+CALL
+Time: 233172.868 ms (03:53.173)
+psql:/Users/tesk/Desktop/telecomm/new/task1/02_bench.sql:31: NOTICE:  generate_calls_2 n=200000 rep=1: gen 231494 ms, totals 307 ms
+CALL
+Time: 231805.334 ms (03:51.805)
+psql:/Users/tesk/Desktop/telecomm/new/task1/02_bench.sql:32: FATAL:  terminating connection due to administrator command
+CONTEXT:  SQL expression "((RANDOM() * (SELECT COUNT(*) FROM cust) + 1)::integer)"
+PL/pgSQL function random_cust() line 7 at FETCH
+SQL statement "INSERT INTO calls(cust_from, cust_to, call_time, duration)
+		    VALUES (random_cust(), -- from
+					random_cust(), -- to
+					'2022-01-01'::timestamp + INTERVAL '1 sec' * (RANDOM() * 41817600),
+					RANDOM() * 25 + 1
+				   )"
+PL/pgSQL function generate_calls(integer) line 5 at SQL statement
+SQL statement "CALL generate_calls(500000)"
+PL/pgSQL function bench(text,integer,integer) line 9 at EXECUTE
+server closed the connection unexpectedly
+	This probably means the server terminated abnormally
+	before or while processing the request.
+psql:/Users/tesk/Desktop/telecomm/new/task1/02_bench.sql:32: fatal: connection to server was lost
+
+-- Прогон остановлен вручную на generate_calls n=500000: замеры generate_calls и
+-- generate_calls_2 на 500 тыс. и 1 млн не выполнялись (в отчёте они рассчитаны).

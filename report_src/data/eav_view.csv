@@ -1,0 +1,7 @@
+cust_id,cname,tariff,city,device,data_gb,contract_date,roaming
+28281,Aahan,Middle,Samara,feature phone,20,2021-09-18,t
+28282,Aala,Maxi,Kazan,tablet,50,2019-05-31,t
+28283,Aaleahya,Mini,Kazan,modem,100,,f
+28284,Aaleyah,Mini,Yekaterinburg,feature phone,20,2019-09-25,
+28285,Aalijah,Middle,,smartphone,100,2017-05-27,
+28286,Aaliyah,Mini,Yekaterinburg,smartphone,,2020-01-02,

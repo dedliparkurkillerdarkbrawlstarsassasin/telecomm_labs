@@ -1,0 +1,5 @@
+.pgdata/
+task5/.venv/
+__pycache__/
+*.pyc
+.DS_Store

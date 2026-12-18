@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Пропускная способность СПД</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  :root {
+    --bg: #f4f5f7; --panel: #fff; --line: #d9dce1; --text: #1d2330; --muted: #6b7280;
+    --accent: #0f766e; --accent-soft: #e6f4f2; --gw: #1d4ed8; --core: #475569; --acc: #0f766e;
+    --ok: #16a34a; --mid: #d97706; --hot: #dc2626; --sel: #f59e0b;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 14px/1.4 system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--text);
+         background: var(--bg); height: 100vh; display: grid; grid-template-rows: auto 1fr; }
+  header { display: flex; align-items: center; gap: 12px; padding: 10px 16px; background: var(--panel);
+           border-bottom: 1px solid var(--line); flex-wrap: wrap; }
+  header h1 { font-size: 16px; margin: 0 12px 0 0; font-weight: 650; }
+  main { display: grid; grid-template-columns: 1fr 400px; min-height: 0; }
+  @media (max-width: 1100px) { main { grid-template-columns: 1fr 340px; } #legend { display: none; } }
+  #canvasWrap { position: relative; min-height: 0; }
+  svg { width: 100%; height: 100%; display: block; user-select: none; }
+  aside { background: var(--panel); border-left: 1px solid var(--line); overflow: auto; padding: 0 0 24px; }
+  .tabs { display: flex; position: sticky; top: 0; background: var(--panel); border-bottom: 1px solid var(--line); z-index: 2; }
+  .tabs button { flex: 1; border: 0; background: none; padding: 10px 4px; cursor: pointer; color: var(--muted);
+                 border-bottom: 2px solid transparent; font: inherit; }
+  .tabs button.on { color: var(--accent); border-bottom-color: var(--accent); font-weight: 600; }
+  section { padding: 12px 16px; display: none; }
+  section.on { display: block; }
+  h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); margin: 16px 0 8px; }
+  h2:first-child { margin-top: 4px; }
+  button.btn, label.btn { border: 1px solid var(--line); background: var(--panel); border-radius: 6px; padding: 6px 10px;
+         cursor: pointer; font: inherit; color: var(--text); display: inline-flex; align-items: center; gap: 6px; }
+  button.btn:hover, label.btn:hover { border-color: #b8bcc4; }
+  button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+  button.primary:hover { background: #0b5f59; }
+  button.danger { color: var(--hot); }
+  button.on { background: var(--accent-soft); border-color: var(--accent); }
+  .row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin: 6px 0; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 10px; }
+  label.f { display: flex; flex-direction: column; font-size: 12px; color: var(--muted); gap: 2px; }
+  input, select { font: inherit; padding: 5px 7px; border: 1px solid var(--line); border-radius: 5px; width: 100%; color: var(--text); }
+  input[type=checkbox] { width: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+  th, td { text-align: left; padding: 4px 6px; border-bottom: 1px solid #eef0f2; }
+  th { color: var(--muted); font-weight: 500; position: sticky; top: 41px; background: var(--panel); }
+  td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; }
+  tr.click { cursor: pointer; } tr.click:hover { background: #f8f9fa; }
+  .kpis { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .kpi { border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; }
+  .kpi b { display: block; font-size: 20px; font-variant-numeric: tabular-nums; }
+  .kpi span { font-size: 12px; color: var(--muted); }
+  .muted { color: var(--muted); font-size: 12px; }
+  .msg { padding: 8px 10px; border-radius: 6px; margin: 8px 0; font-size: 13px; }
+  .msg.err { background: #fdecec; color: #991b1b; }
+  .msg.warn { background: #fff7e6; color: #92400e; }
+  .msg.info { background: var(--accent-soft); color: #134e4a; }
+  .pill { display: inline-block; padding: 0 6px; border-radius: 10px; font-size: 11px; background: #eef0f2; }
+  #toast { position: absolute; left: 16px; bottom: 16px; max-width: 60%; }
+  #hint { position: absolute; left: 16px; top: 12px; font-size: 12px; color: var(--muted); background: rgba(255,255,255,.85);
+          padding: 4px 8px; border-radius: 6px; }
+  #legend { position: absolute; right: 12px; bottom: 12px; background: rgba(255,255,255,.92); border: 1px solid var(--line);
+            border-radius: 8px; padding: 8px 10px; font-size: 12px; }
+  #legend i { display: inline-block; width: 18px; height: 4px; border-radius: 2px; vertical-align: middle; margin-right: 4px; }
+  .node text { font-size: 11px; pointer-events: none; }
+  .node { cursor: grab; }
+  .link { cursor: pointer; }
+  .linklabel { font-size: 10px; fill: #374151; pointer-events: none; paint-order: stroke; stroke: #fff; stroke-width: 3px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Пропускная способность СПД</h1>
+  <button class="btn primary" id="btnCalc">Рассчитать</button>
+  <label class="row muted" style="margin:0"><input type="checkbox" id="useMin" checked> учитывать договорные минимумы</label>
+  <span style="flex:1"></span>
+  <span class="muted">Показать загрузку:</span>
+  <select id="loadMode" style="width:auto">
+    <option value="loads">реалистическая (все одновременно)</option>
+    <option value="loads_max_total">максимальный суммарный поток</option>
+  </select>
+  <label class="row muted" style="margin:0"><input type="checkbox" id="showCaps" checked> подписи линий</label>
+</header>
+<main>
+  <div id="canvasWrap">
+    <svg id="svg" viewBox="0 0 1000 520" preserveAspectRatio="xMidYMid meet"></svg>
+    <div id="hint">Перетаскивайте узлы мышью. Щелчок по узлу или линии — параметры справа.</div>
+    <div id="legend">
+      <div><i style="background:#9ca3af"></i>расчёта нет / устарел</div>
+      <div><i style="background:var(--ok)"></i>загрузка &lt; 60 %</div>
+      <div><i style="background:var(--mid)"></i>60–99 %</div>
+      <div><i style="background:var(--hot)"></i>100 % — узкое место</div>
+    </div>
+    <div id="toast"></div>
+  </div>
+  <aside>
+    <div class="tabs">
+      <button data-tab="net" class="on">Сеть</button>
+      <button data-tab="edit">Параметры</button>
+      <button data-tab="res">Расчёт</button>
+      <button data-tab="hist">История</button>
+    </div>
+
+    <section id="tab-net" class="on">
+      <h2>Сгенерировать сеть</h2>
+      <div class="grid2">
+        <label class="f">Шлюзов<input id="gGw" type="number" value="3" min="1" max="10"></label>
+        <label class="f">Транзитных узлов<input id="gCore" type="number" value="8" min="2" max="40"></label>
+        <label class="f">Узлов доступа<input id="gAcc" type="number" value="12" min="1" max="60"></label>
+        <label class="f">Абонентов (из cust)<input id="gSubs" type="number" value="80" min="1" max="500"></label>
+      </div>
+      <div class="row"><button class="btn primary" id="btnGen">Сгенерировать</button>
+        <span class="muted">текущая сеть будет заменена</span></div>
+
+      <h2>Файл</h2>
+      <div class="row">
+        <button class="btn" id="btnExport">Экспорт JSON</button>
+        <label class="btn">Импорт JSON<input type="file" id="fileImport" accept=".json,application/json" hidden></label>
+      </div>
+
+      <h2>Добавить</h2>
+      <div class="row">
+        <button class="btn" data-add="gateway">+ шлюз</button>
+        <button class="btn" data-add="core">+ транзитный</button>
+        <button class="btn" data-add="access">+ доступ</button>
+        <button class="btn" id="btnLinkMode">Соединить узлы…</button>
+      </div>
+
+      <h2>Скорость по тарифам, Мбит/с</h2>
+      <table id="speedTbl"></table>
+
+      <h2>Сводка</h2>
+      <div id="summary" class="muted"></div>
+    </section>
+
+    <section id="tab-edit"><div id="editor" class="muted">Выберите узел или линию на схеме.</div></section>
+    <section id="tab-res"><div id="results" class="muted">Нажмите «Рассчитать».</div></section>
+    <section id="tab-hist"><div id="history"></div></section>
+  </aside>
+</main>
+
+<script>
+const $ = s => document.querySelector(s);
+const svg = $('#svg');
+const NS = 'http://www.w3.org/2000/svg';
+const KIND = { gateway: 'Шлюз', core: 'Транзитный', access: 'Доступ' };
+
+let net = { nodes: [], links: [], subs: [], speeds: [] };
+let calc = null;          // последний расчёт
+let stale = true;         // сеть менялась после расчёта
+let sel = null;           // {type:'node'|'link', id}
+let linkMode = null;      // null | {first: id|null}
+let dragging = false;
+
+// ---------------------------------------------------------------- API
+async function api(method, url, body) {
+  const r = await fetch(url, { method, headers: { 'Content-Type': 'application/json' },
+                               body: body ? JSON.stringify(body) : undefined });
+  const data = await r.json();
+  if (!r.ok) throw new Error(data.error || r.statusText);
+  return data;
+}
+async function change(method, url, body) {
+  try {
+    net = await api(method, url, body);
+    stale = true;
+    render();
+  } catch (e) { toast(e.message, 'err'); }
+}
+function toast(text, kind = 'info') {
+  $('#toast').innerHTML = `<div class="msg ${kind}">${esc(text)}</div>`;
+  clearTimeout(toast.t);
+  toast.t = setTimeout(() => $('#toast').innerHTML = '', 5000);
+}
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const fmt = (v, d = 1) => v == null ? '—' : Number(v).toLocaleString('ru-RU', { maximumFractionDigits: d });
+const pct = v => v == null ? '—' : fmt(v * 100, 1) + ' %';
+
+// ---------------------------------------------------------------- граф
+function el(tag, attrs, parent) {
+  const e = document.createElementNS(NS, tag);
+  for (const k in attrs) e.setAttribute(k, attrs[k]);
+  if (parent) parent.appendChild(e);
+  return e;
+}
+function utilColor(u) {
+  if (u == null) return '#9ca3af';
+  if (u >= 0.999) return getComputedStyle(document.body).getPropertyValue('--hot');
+  if (u >= 0.6) return getComputedStyle(document.body).getPropertyValue('--mid');
+  return getComputedStyle(document.body).getPropertyValue('--ok');
+}
+function currentLoads() {
+  if (!calc || stale || calc.status !== 'ok') return null;
+  const L = calc[$('#loadMode').value];
+  return { links: Object.fromEntries(L.links.map(x => [x.id, x])),
+           nodes: Object.fromEntries(L.nodes.map(x => [x.id, x])) };
+}
+
+function render() {
+  if (!dragging) fitView();
+  drawGraph();
+  renderSummary();
+  renderSpeeds();
+  renderEditor();
+}
+
+function fitView() {
+  // масштаб по крайним узлам: схема занимает всю область при любой ширине окна
+  if (!net.nodes.length) return svg.setAttribute('viewBox', '0 0 1000 520');
+  const xs = net.nodes.map(n => n.x), ys = net.nodes.map(n => n.y);
+  const x0 = Math.min(...xs) - 40, x1 = Math.max(...xs) + 40;
+  const y0 = Math.min(0, Math.min(...ys) - 40), y1 = Math.max(...ys) + 50;
+  svg.setAttribute('viewBox', `${x0} ${y0} ${x1 - x0} ${y1 - y0}`);
+}
+
+function drawGraph() {
+  svg.innerHTML = '';
+  const byId = Object.fromEntries(net.nodes.map(n => [n.id, n]));
+  const loads = currentLoads();
+  const subsAt = {};
+  for (const s of net.subs) subsAt[s.node_id] = (subsAt[s.node_id] || 0) + 1;
+  const maxCap = Math.max(1, ...net.links.map(l => l.capacity));
+
+  // «Интернет» и каналы шлюзов
+  const gws = net.nodes.filter(n => n.kind === 'gateway');
+  if (gws.length) {
+    const cx = gws.reduce((a, n) => a + n.x, 0) / gws.length;
+    for (const g of gws) {
+      const u = loads?.nodes[g.id]?.uplink_util;
+      el('line', { x1: cx, y1: 14, x2: g.x, y2: g.y, stroke: utilColor(u), 'stroke-width': 2,
+                   'stroke-dasharray': '4 3', opacity: .8 }, svg);
+    }
+    const cloud = el('g', {}, svg);
+    el('rect', { x: cx - 50, y: 2, width: 100, height: 22, rx: 11, fill: '#eef2ff', stroke: '#c7d2fe' }, cloud);
+    el('text', { x: cx, y: 17, 'text-anchor': 'middle', 'font-size': 11, fill: '#3730a3' }, cloud).textContent = 'Интернет';
+  }
+
+  // линии
+  for (const l of net.links) {
+    const a = byId[l.a], b = byId[l.b];
+    const ld = loads?.links[l.id];
+    const w = 1.5 + 5 * Math.sqrt(l.capacity / maxCap);
+    const isSel = sel?.type === 'link' && sel.id === l.id;
+    const g = el('g', { class: 'link' }, svg);
+    el('line', { x1: a.x, y1: a.y, x2: b.x, y2: b.y, stroke: 'transparent', 'stroke-width': 12 }, g);
+    el('line', { x1: a.x, y1: a.y, x2: b.x, y2: b.y, stroke: isSel ? 'var(--sel)' : utilColor(ld?.util),
+                 'stroke-width': isSel ? w + 2 : w, 'stroke-linecap': 'round' }, g);
+    if ($('#showCaps').checked) {
+      const t = el('text', { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 - 3, 'text-anchor': 'middle', class: 'linklabel' }, g);
+      t.textContent = ld ? `${fmt(ld.flow, 0)}/${fmt(l.capacity, 0)}` : fmt(l.capacity, 0);
+    }
+    g.addEventListener('click', ev => { ev.stopPropagation(); select('link', l.id); });
+  }
+
+  // узлы
+  for (const n of net.nodes) {
+    const ld = loads?.nodes[n.id];
+    const isSel = (sel?.type === 'node' && sel.id === n.id) || linkMode?.first === n.id;
+    const g = el('g', { class: 'node', transform: `translate(${n.x},${n.y})` }, svg);
+    const stroke = isSel ? 'var(--sel)' : (ld ? utilColor(ld.util) : '#fff');
+    const sw = isSel || ld ? 3 : 1.5;
+    const fill = n.kind === 'gateway' ? 'var(--gw)' : n.kind === 'core' ? 'var(--core)' : 'var(--acc)';
+    if (n.kind === 'gateway')
+      el('polygon', { points: '0,-17 15,-8 15,8 0,17 -15,8 -15,-8', fill, stroke, 'stroke-width': sw }, g);
+    else if (n.kind === 'core')
+      el('circle', { r: 13, fill, stroke, 'stroke-width': sw }, g);
+    else
+      el('rect', { x: -14, y: -11, width: 28, height: 22, rx: 5, fill, stroke, 'stroke-width': sw }, g);
+    el('text', { y: 4, 'text-anchor': 'middle', fill: '#fff', 'font-weight': 600 }, g).textContent = n.name;
+    if (n.kind === 'access') {
+      el('text', { y: 26, 'text-anchor': 'middle', fill: '#374151' }, g).textContent = `${subsAt[n.id] || 0} аб.`;
+    }
+    if (ld) {
+      const t = el('text', { y: n.kind === 'access' ? 38 : -22, 'text-anchor': 'middle', fill: '#374151', 'font-size': 10 }, g);
+      t.textContent = pct(ld.util);
+    }
+    enableDrag(g, n);
+  }
+}
+
+function svgPoint(ev) {
+  const p = svg.createSVGPoint();
+  p.x = ev.clientX; p.y = ev.clientY;
+  return p.matrixTransform(svg.getScreenCTM().inverse());
+}
+function enableDrag(g, n) {
+  g.addEventListener('mousedown', ev => {
+    ev.stopPropagation();
+    const start = svgPoint(ev), ox = n.x, oy = n.y;
+    let moved = false;
+    dragging = true;
+    const move = e => {
+      const p = svgPoint(e);
+      if (Math.abs(p.x - start.x) + Math.abs(p.y - start.y) > 3) moved = true;
+      n.x = Math.max(0, Math.min(1000, ox + p.x - start.x));
+      n.y = Math.max(40, Math.min(600, oy + p.y - start.y));
+      drawGraph();
+    };
+    const up = async () => {
+      window.removeEventListener('mousemove', move);
+      window.removeEventListener('mouseup', up);
+      dragging = false;
+      if (moved) {
+        try { await api('PUT', `/api/node/${n.id}`, { x: Math.round(n.x), y: Math.round(n.y) }); }
+        catch (e) { toast(e.message, 'err'); }
+      } else nodeClick(n.id);
+    };
+    window.addEventListener('mousemove', move);
+    window.addEventListener('mouseup', up);
+  });
+}
+svg.addEventListener('mousedown', () => { if (!linkMode) { sel = null; render(); } });
+
+function nodeClick(id) {
+  if (!linkMode) return select('node', id);
+  if (linkMode.first == null) { linkMode.first = id; drawGraph(); toast('Теперь выберите второй узел'); return; }
+  const a = linkMode.first;
+  setLinkMode(false);
+  if (a !== id) change('POST', '/api/link', { a, b: id, capacity: 300 });
+}
+function setLinkMode(on) {
+  linkMode = on ? { first: null } : null;
+  $('#btnLinkMode').classList.toggle('on', on);
+  $('#hint').textContent = on ? 'Режим соединения: щёлкните по двум узлам (Esc — отмена).'
+                              : 'Перетаскивайте узлы мышью. Щелчок по узлу или линии — параметры справа.';
+  drawGraph();
+}
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && linkMode) setLinkMode(false); });
+
+function select(type, id) {
+  sel = { type, id };
+  showTab('edit');
+  render();
+}
+
+// ---------------------------------------------------------------- панели
+function showTab(name) {
+  document.querySelectorAll('.tabs button').forEach(b => b.classList.toggle('on', b.dataset.tab === name));
+  document.querySelectorAll('aside section').forEach(s => s.classList.toggle('on', s.id === 'tab-' + name));
+  if (name === 'hist') loadHistory();
+}
+document.querySelectorAll('.tabs button').forEach(b => b.onclick = () => showTab(b.dataset.tab));
+
+function renderSummary() {
+  const c = k => net.nodes.filter(n => n.kind === k).length;
+  const deg = net.nodes.length ? (2 * net.links.length / net.nodes.length) : 0;
+  const demand = net.subs.reduce((a, s) => a + s.max, 0);
+  const uplink = net.nodes.reduce((a, n) => a + (n.uplink || 0), 0);
+  $('#summary').innerHTML = `
+    Узлов: ${net.nodes.length} (шлюзов ${c('gateway')}, транзитных ${c('core')}, доступа ${c('access')})<br>
+    Линий: ${net.links.length}, средняя степень узла ${fmt(deg, 2)}<br>
+    Абонентов: ${net.subs.length}, суммарный запрос ${fmt(demand, 0)} Мбит/с<br>
+    Каналы в Интернет: ${fmt(uplink, 0)} Мбит/с`;
+}
+
+function renderSpeeds() {
+  $('#speedTbl').innerHTML = '<tr><th>Тариф</th><th class="n">Макс.</th><th class="n">Гарантия</th></tr>' +
+    net.speeds.map(s => `<tr><td>${esc(s.tariff)}</td>
+      <td><input type="number" min="1" value="${s.max}" data-speed="${esc(s.tariff)}" data-f="max"></td>
+      <td><input type="number" min="0" value="${s.min}" data-speed="${esc(s.tariff)}" data-f="min"></td></tr>`).join('');
+  $('#speedTbl').querySelectorAll('input').forEach(i => i.onchange = () =>
+    change('PUT', `/api/speed/${encodeURIComponent(i.dataset.speed)}`, { [i.dataset.f]: Number(i.value) }));
+}
+
+function field(label, key, value, type = 'number') {
+  return `<label class="f">${label}<input type="${type}" data-k="${key}" value="${value ?? ''}"></label>`;
+}
+
+function renderEditor() {
+  const box = $('#editor');
+  if (!sel) { box.innerHTML = '<span class="muted">Выберите узел или линию на схеме.</span>'; return; }
+  const loads = currentLoads();
+  if (sel.type === 'link') {
+    const l = net.links.find(x => x.id === sel.id);
+    if (!l) { sel = null; return renderEditor(); }
+    const byId = Object.fromEntries(net.nodes.map(n => [n.id, n]));
+    const ld = loads?.links[l.id];
+    box.innerHTML = `<h2>Линия ${esc(byId[l.a].name)} — ${esc(byId[l.b].name)}</h2>
+      <div class="grid2">${field('Пропускная способность, Мбит/с', 'capacity', l.capacity)}</div>
+      ${ld ? `<p class="muted">Поток ${fmt(ld.flow)} Мбит/с, загрузка ${pct(ld.util)}</p>` : ''}
+      <div class="row"><button class="btn danger" id="del">Удалить линию</button></div>`;
+    bindFields(box, `/api/link/${l.id}`);
+    $('#del').onclick = () => { sel = null; change('DELETE', `/api/link/${l.id}`); };
+    return;
+  }
+  const n = net.nodes.find(x => x.id === sel.id);
+  if (!n) { sel = null; return renderEditor(); }
+  const ld = loads?.nodes[n.id];
+  const subs = net.subs.filter(s => s.node_id === n.id);
+  const links = net.links.filter(l => l.a === n.id || l.b === n.id);
+  const accessNodes = net.nodes.filter(x => x.kind === 'access');
+  box.innerHTML = `<h2>${KIND[n.kind]} ${esc(n.name)}</h2>
+    <div class="grid2">
+      ${field('Имя', 'name', n.name, 'text')}
+      ${field('Производительность узла, Мбит/с', 'capacity', n.capacity)}
+      ${n.kind === 'gateway' ? field('Канал в Интернет, Мбит/с', 'uplink', n.uplink) : ''}
+    </div>
+    ${ld ? `<p class="muted">Через узел: ${fmt(ld.through)} Мбит/с (${pct(ld.util)})${ld.uplink_flow != null
+          ? `, канал в Интернет: ${fmt(ld.uplink_flow)} Мбит/с (${pct(ld.uplink_util)})` : ''}</p>` : ''}
+    <p class="muted">Линий: ${links.length}</p>
+    <div class="row"><button class="btn danger" id="del">Удалить узел</button></div>
+    ${n.kind === 'access' ? `
+      <h2>Абоненты узла (${subs.length})</h2>
+      <div class="row"><button class="btn" id="addSub">+ случайный абонент</button>
+        <input id="custQ" placeholder="код или имя абонента" style="flex:1"></div>
+      <div id="custFound"></div>
+      <table><tr><th>Абонент</th><th>Тариф</th><th class="n">Макс.</th><th class="n">Гар.</th>
+        ${calc && !stale && calc.status === 'ok' ? '<th class="n">Реал.</th>' : ''}<th></th></tr>
+      ${subs.map(s => `<tr>
+        <td>${s.cust_id}<br><span class="muted">${esc(s.name)}</span></td>
+        <td>${esc(s.tariff)}${s.overridden ? ' <span class="pill">свои</span>' : ''}</td>
+        <td><input type="number" value="${s.max}" data-sub="${s.cust_id}" data-f="max" style="width:62px"></td>
+        <td><input type="number" value="${s.min}" data-sub="${s.cust_id}" data-f="min" style="width:56px"></td>
+        ${calc && !stale && calc.status === 'ok' ? `<td class="n">${fmt(calc.subs[s.cust_id]?.realistic_flow)}</td>` : ''}
+        <td><select data-move="${s.cust_id}" title="перенести на другой узел" style="width:58px">
+          ${accessNodes.map(a => `<option value="${a.id}" ${a.id === n.id ? 'selected' : ''}>${esc(a.name)}</option>`).join('')}
+          </select><button class="btn danger" data-rm="${s.cust_id}" title="отключить" style="padding:2px 6px">×</button></td>
+      </tr>`).join('')}</table>` : ''}`;
+  bindFields(box, `/api/node/${n.id}`);
+  $('#del').onclick = () => { if (confirm(`Удалить узел ${n.name} вместе с его линиями и абонентами?`)) { sel = null; change('DELETE', `/api/node/${n.id}`); } };
+  if (n.kind === 'access') {
+    $('#addSub').onclick = () => change('POST', '/api/sub', { node_id: n.id });
+    box.querySelectorAll('[data-sub]').forEach(i => i.onchange = () =>
+      change('PUT', `/api/sub/${i.dataset.sub}`, { [i.dataset.f]: i.value === '' ? '' : Number(i.value) }));
+    box.querySelectorAll('[data-rm]').forEach(b => b.onclick = () => change('DELETE', `/api/sub/${b.dataset.rm}`));
+    box.querySelectorAll('[data-move]').forEach(s => s.onchange = () =>
+      change('PUT', `/api/sub/${s.dataset.move}`, { node_id: Number(s.value) }));
+    let t;
+    $('#custQ').oninput = e => {
+      clearTimeout(t);
+      const q = e.target.value.trim();
+      if (!q) { $('#custFound').innerHTML = ''; return; }
+      t = setTimeout(async () => {
+        const rows = await api('GET', `/api/cust?q=${encodeURIComponent(q)}`);
+        $('#custFound').innerHTML = rows.length ? `<table>${rows.map(r =>
+          `<tr class="click" data-c="${r.cust_id}"><td>${r.cust_id}</td><td>${esc(r.cname)}</td><td>${esc(r.tariff)}</td><td>+ подключить</td></tr>`).join('')}</table>`
+          : '<p class="muted">Не найдено (или уже подключены)</p>';
+        $('#custFound').querySelectorAll('[data-c]').forEach(tr => tr.onclick = () =>
+          change('POST', '/api/sub', { node_id: n.id, cust_id: Number(tr.dataset.c) }));
+      }, 250);
+    };
+  }
+}
+function bindFields(box, url) {
+  box.querySelectorAll('input[data-k]').forEach(i => i.onchange = () =>
+    change('PUT', url, { [i.dataset.k]: i.type === 'number' ? Number(i.value) : i.value }));
+}
+
+function renderResults() {
+  const box = $('#results');
+  if (!calc) { box.innerHTML = '<span class="muted">Нажмите «Рассчитать».</span>'; return; }
+  if (calc.status !== 'ok') {
+    box.innerHTML = `<div class="msg err"><b>${calc.status === 'infeasible' ? 'Задача невыполнима' : 'Расчёт невозможен'}</b><br>
+      ${calc.errors.map(esc).join('<br>')}</div>
+      ${calc.status === 'infeasible' ? '<p class="muted">Уменьшите гарантированные скорости, увеличьте пропускные способности или снимите галочку «учитывать договорные минимумы».</p>' : ''}`;
+    return;
+  }
+  const subs = net.subs.map(s => ({ ...s, ...(calc.subs[s.cust_id] || {}) }))
+                       .sort((a, b) => (a.optimistic / a.max) - (b.optimistic / b.max));
+  const nodeName = Object.fromEntries(net.nodes.map(n => [n.id, n.name]));
+  const badMin = subs.filter(s => s.min_ok === false).length;
+  box.innerHTML = `
+    ${stale ? '<div class="msg warn">Сеть изменилась после расчёта — результаты устарели.</div>' : ''}
+    <p class="muted">Расчёт №${calc.calc_id}, ${new Date(calc.calc_at).toLocaleString('ru-RU')};
+       договорные минимумы ${calc.use_min ? 'учитываются' : 'не учитываются'}.</p>
+    <div class="kpis">
+      <div class="kpi"><b>${pct(calc.optimistic_ratio)}</b><span>оптимистическая оценка: доля тарифа, которую получит любой абонент в одиночку (min ${fmt(calc.optimistic)} Мбит/с)</span></div>
+      <div class="kpi"><b>${pct(calc.realistic_k)}</b><span>реалистическая оценка: доля тарифной скорости, доступная всем одновременно</span></div>
+      <div class="kpi"><b>${fmt(calc.max_total, 0)}</b><span>максимальный суммарный поток, Мбит/с</span></div>
+      <div class="kpi"><b>${fmt(calc.demand_total, 0)}</b><span>суммарный запрос абонентов, Мбит/с</span></div>
+    </div>
+    ${badMin ? `<div class="msg warn">У ${badMin} абонентов равная доля k·max ниже договорного минимума (минимумы при этом выполнимы — см. «макс. суммарный поток»).</div>` : ''}
+    <h2>Узкие места, ограничивающие реалистическую оценку</h2>
+    ${calc.bottlenecks.length ? `<table><tr><th>Ресурс</th><th class="n">+100 Мбит/с даст k</th></tr>
+        ${calc.bottlenecks.map(b => `<tr><td>${esc(b.name)}</td><td class="n">+${fmt(b.gain_per_100, 2)} п.п.</td></tr>`).join('')}</table>
+        <p class="muted">Определены по двойственным оценкам задачи ЛП: ненулевая оценка — ресурс исчерпан и именно он ограничивает k.
+        Красные линии на схеме — насыщенные в выбранном режиме загрузки.</p>`
+      : '<p class="muted">Нет — все абоненты одновременно получают полную тарифную скорость.</p>'}
+    <h2>Абоненты (сначала с наименьшей оптимистической долей)</h2>
+    <table><tr><th>Абонент</th><th>Узел</th><th class="n">Тариф</th><th class="n">Оптим.</th><th class="n">Реал. гарантия</th></tr>
+    ${subs.map(s => `<tr><td>${s.cust_id} <span class="muted">${esc(s.name)}</span></td><td>${esc(nodeName[s.node_id])}</td>
+      <td class="n">${fmt(s.max, 0)}</td><td class="n">${fmt(s.optimistic)}</td><td class="n">${fmt(s.guaranteed)}</td></tr>`).join('')}
+    </table>`;
+}
+
+async function loadHistory() {
+  const rows = await api('GET', '/api/history');
+  $('#history').innerHTML = rows.length ? `<table><tr><th>№</th><th>Время</th><th class="n">Узл/лин/аб</th>
+      <th class="n">Оптим.</th><th class="n">k</th><th class="n">Max Σ</th></tr>
+    ${rows.map(r => `<tr><td>${r.calc_id}</td><td>${new Date(r.calc_at).toLocaleString('ru-RU')}</td>
+      <td class="n">${r.n_nodes}/${r.n_links}/${r.n_subs}</td>
+      <td class="n">${r.status === 'ok' ? fmt(r.optimistic) : `<span class="pill">${r.status}</span>`}</td>
+      <td class="n">${pct(r.realistic_k)}</td><td class="n">${fmt(r.max_total, 0)}</td></tr>`).join('')}</table>`
+    : '<p class="muted">Расчётов ещё не было.</p>';
+}
+
+// ---------------------------------------------------------------- кнопки
+$('#btnCalc').onclick = async () => {
+  $('#btnCalc').disabled = true; $('#btnCalc').textContent = 'Считаю…';
+  try {
+    calc = await api('POST', '/api/calculate', { use_min: $('#useMin').checked });
+    stale = false;
+    render(); renderResults(); showTab('res');
+  } catch (e) { toast(e.message, 'err'); }
+  finally { $('#btnCalc').disabled = false; $('#btnCalc').textContent = 'Рассчитать'; }
+};
+$('#btnGen').onclick = () => {
+  sel = null; calc = null; renderResults();
+  change('POST', '/api/generate', { gateways: +$('#gGw').value, core: +$('#gCore').value,
+                                    access: +$('#gAcc').value, subscribers: +$('#gSubs').value });
+};
+document.querySelectorAll('[data-add]').forEach(b => b.onclick = () =>
+  change('POST', '/api/node', { kind: b.dataset.add, x: 480 + Math.random() * 40,
+                                y: { gateway: 70, core: 250, access: 430 }[b.dataset.add] }));
+$('#btnLinkMode').onclick = () => setLinkMode(!linkMode);
+$('#loadMode').onchange = drawGraph;
+$('#showCaps').onchange = drawGraph;
+$('#btnExport').onclick = () => {
+  const { speeds, ...data } = net;
+  const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+  const a = Object.assign(document.createElement('a'), { href: URL.createObjectURL(blob), download: 'network.json' });
+  a.click(); URL.revokeObjectURL(a.href);
+};
+$('#fileImport').onchange = async e => {
+  const f = e.target.files[0];
+  if (!f) return;
+  try {
+    const data = JSON.parse(await f.text());
+    sel = null; calc = null; renderResults();
+    await change('POST', '/api/import', data);
+    toast(`Загружено: ${net.nodes.length} узлов, ${net.links.length} линий, ${net.subs.length} абонентов`);
+  } catch (err) { toast('Не удалось прочитать файл: ' + err.message, 'err'); }
+  e.target.value = '';
+};
+
+(async () => {
+  try { net = await api('GET', '/api/network'); render(); }
+  catch (e) { toast('Нет связи с сервером: ' + e.message, 'err'); }
+})();
+</script>
+</body>
+</html>

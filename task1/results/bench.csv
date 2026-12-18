@@ -1,0 +1,17 @@
+proc_name,n_calls,reps,gen_ms,us_per_call,calls_per_sec,totals_ms,rows_ok
+generate_calls,50000,1,57770,1155.4,866,142,t
+generate_calls,100000,1,116996,1170.0,855,208,t
+generate_calls,200000,1,232881,1164.4,859,287,t
+generate_calls_2,50000,1,57699,1154.0,867,152,t
+generate_calls_2,100000,1,116211,1162.1,861,196,t
+generate_calls_2,200000,1,231494,1157.5,864,307,t
+generate_calls_3,50000,1,7622,152.4,6560,121,t
+generate_calls_3,100000,1,15423,154.2,6484,154,t
+generate_calls_3,200000,1,31249,156.2,6400,300,t
+generate_calls_3,500000,1,76728,153.5,6516,539,t
+generate_calls_3,1000000,1,153820,153.8,6501,882,t
+generate_calls_arr,50000,3,256,5.1,195542,132,t
+generate_calls_arr,100000,3,525,5.2,190549,161,t
+generate_calls_arr,200000,3,1021,5.1,195970,211,t
+generate_calls_arr,500000,3,2296,4.6,217789,414,t
+generate_calls_arr,1000000,3,4642,4.6,215414,578,t

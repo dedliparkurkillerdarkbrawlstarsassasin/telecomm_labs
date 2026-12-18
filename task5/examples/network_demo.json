@@ -1,0 +1,1157 @@
+{
+ "nodes": [
+  {
+   "id": 1,
+   "name": "G1",
+   "kind": "gateway",
+   "capacity": 4000.0,
+   "uplink": 3000.0,
+   "x": 62.3,
+   "y": 63.44306
+  },
+  {
+   "id": 2,
+   "name": "G2",
+   "kind": "gateway",
+   "capacity": 2000.0,
+   "uplink": 1000.0,
+   "x": 502.0,
+   "y": 58.3951
+  },
+  {
+   "id": 3,
+   "name": "G3",
+   "kind": "gateway",
+   "capacity": 2000.0,
+   "uplink": 1200.0,
+   "x": 930.5,
+   "y": 74.71505
+  },
+  {
+   "id": 4,
+   "name": "C1",
+   "kind": "core",
+   "capacity": 1500.0,
+   "uplink": null,
+   "x": 59.5,
+   "y": 242.48203
+  },
+  {
+   "id": 5,
+   "name": "C2",
+   "kind": "core",
+   "capacity": 2500.0,
+   "uplink": null,
+   "x": 191.4,
+   "y": 248.46806
+  },
+  {
+   "id": 6,
+   "name": "C3",
+   "kind": "core",
+   "capacity": 2000.0,
+   "uplink": null,
+   "x": 325.1,
+   "y": 242.50307
+  },
+  {
+   "id": 7,
+   "name": "C4",
+   "kind": "core",
+   "capacity": 2500.0,
+   "uplink": null,
+   "x": 430.9,
+   "y": 259.9173
+  },
+  {
+   "id": 8,
+   "name": "C5",
+   "kind": "core",
+   "capacity": 1750.0,
+   "uplink": null,
+   "x": 572.3,
+   "y": 253.18419
+  },
+  {
+   "id": 9,
+   "name": "C6",
+   "kind": "core",
+   "capacity": 1500.0,
+   "uplink": null,
+   "x": 696.4,
+   "y": 245.77771
+  },
+  {
+   "id": 10,
+   "name": "C7",
+   "kind": "core",
+   "capacity": 2500.0,
+   "uplink": null,
+   "x": 809.7,
+   "y": 245.1777
+  },
+  {
+   "id": 11,
+   "name": "C8",
+   "kind": "core",
+   "capacity": 2250.0,
+   "uplink": null,
+   "x": 926.2,
+   "y": 254.30888
+  },
+  {
+   "id": 12,
+   "name": "A1",
+   "kind": "access",
+   "capacity": 300.0,
+   "uplink": null,
+   "x": 60.9,
+   "y": 438.25314
+  },
+  {
+   "id": 13,
+   "name": "A2",
+   "kind": "access",
+   "capacity": 550.0,
+   "uplink": null,
+   "x": 141.3,
+   "y": 439.3866
+  },
+  {
+   "id": 14,
+   "name": "A3",
+   "kind": "access",
+   "capacity": 750.0,
+   "uplink": null,
+   "x": 220.4,
+   "y": 440.89102
+  },
+  {
+   "id": 15,
+   "name": "A4",
+   "kind": "access",
+   "capacity": 750.0,
+   "uplink": null,
+   "x": 306.2,
+   "y": 431.21017
+  },
+  {
+   "id": 16,
+   "name": "A5",
+   "kind": "access",
+   "capacity": 600.0,
+   "uplink": null,
+   "x": 366.5,
+   "y": 426.34937
+  },
+  {
+   "id": 17,
+   "name": "A6",
+   "kind": "access",
+   "capacity": 350.0,
+   "uplink": null,
+   "x": 447.3,
+   "y": 426.9848
+  },
+  {
+   "id": 18,
+   "name": "A7",
+   "kind": "access",
+   "capacity": 550.0,
+   "uplink": null,
+   "x": 535.9,
+   "y": 438.02832
+  },
+  {
+   "id": 19,
+   "name": "A8",
+   "kind": "access",
+   "capacity": 350.0,
+   "uplink": null,
+   "x": 614.3,
+   "y": 424.15067
+  },
+  {
+   "id": 20,
+   "name": "A9",
+   "kind": "access",
+   "capacity": 450.0,
+   "uplink": null,
+   "x": 707.7,
+   "y": 426.6269
+  },
+  {
+   "id": 21,
+   "name": "A10",
+   "kind": "access",
+   "capacity": 750.0,
+   "uplink": null,
+   "x": 780.7,
+   "y": 430.3574
+  },
+  {
+   "id": 22,
+   "name": "A11",
+   "kind": "access",
+   "capacity": 450.0,
+   "uplink": null,
+   "x": 861.1,
+   "y": 428.5022
+  },
+  {
+   "id": 23,
+   "name": "A12",
+   "kind": "access",
+   "capacity": 350.0,
+   "uplink": null,
+   "x": 953.2,
+   "y": 430.1656
+  }
+ ],
+ "links": [
+  {
+   "id": 1,
+   "a": 1,
+   "b": 4,
+   "capacity": 1200.0
+  },
+  {
+   "id": 2,
+   "a": 1,
+   "b": 5,
+   "capacity": 1450.0
+  },
+  {
+   "id": 3,
+   "a": 2,
+   "b": 7,
+   "capacity": 750.0
+  },
+  {
+   "id": 4,
+   "a": 2,
+   "b": 8,
+   "capacity": 650.0
+  },
+  {
+   "id": 5,
+   "a": 3,
+   "b": 10,
+   "capacity": 650.0
+  },
+  {
+   "id": 6,
+   "a": 3,
+   "b": 11,
+   "capacity": 1100.0
+  },
+  {
+   "id": 7,
+   "a": 4,
+   "b": 5,
+   "capacity": 800.0
+  },
+  {
+   "id": 8,
+   "a": 4,
+   "b": 12,
+   "capacity": 300.0
+  },
+  {
+   "id": 9,
+   "a": 5,
+   "b": 6,
+   "capacity": 750.0
+  },
+  {
+   "id": 10,
+   "a": 5,
+   "b": 13,
+   "capacity": 300.0
+  },
+  {
+   "id": 11,
+   "a": 5,
+   "b": 14,
+   "capacity": 300.0
+  },
+  {
+   "id": 12,
+   "a": 5,
+   "b": 15,
+   "capacity": 450.0
+  },
+  {
+   "id": 13,
+   "a": 6,
+   "b": 7,
+   "capacity": 950.0
+  },
+  {
+   "id": 14,
+   "a": 6,
+   "b": 14,
+   "capacity": 250.0
+  },
+  {
+   "id": 15,
+   "a": 6,
+   "b": 15,
+   "capacity": 350.0
+  },
+  {
+   "id": 16,
+   "a": 6,
+   "b": 16,
+   "capacity": 350.0
+  },
+  {
+   "id": 17,
+   "a": 7,
+   "b": 8,
+   "capacity": 600.0
+  },
+  {
+   "id": 18,
+   "a": 7,
+   "b": 12,
+   "capacity": 500.0
+  },
+  {
+   "id": 19,
+   "a": 7,
+   "b": 13,
+   "capacity": 150.0
+  },
+  {
+   "id": 20,
+   "a": 7,
+   "b": 16,
+   "capacity": 450.0
+  },
+  {
+   "id": 21,
+   "a": 7,
+   "b": 17,
+   "capacity": 300.0
+  },
+  {
+   "id": 22,
+   "a": 7,
+   "b": 18,
+   "capacity": 200.0
+  },
+  {
+   "id": 23,
+   "a": 8,
+   "b": 9,
+   "capacity": 850.0
+  },
+  {
+   "id": 24,
+   "a": 8,
+   "b": 18,
+   "capacity": 300.0
+  },
+  {
+   "id": 25,
+   "a": 8,
+   "b": 19,
+   "capacity": 200.0
+  },
+  {
+   "id": 26,
+   "a": 8,
+   "b": 20,
+   "capacity": 150.0
+  },
+  {
+   "id": 27,
+   "a": 8,
+   "b": 21,
+   "capacity": 150.0
+  },
+  {
+   "id": 28,
+   "a": 8,
+   "b": 22,
+   "capacity": 500.0
+  },
+  {
+   "id": 29,
+   "a": 8,
+   "b": 23,
+   "capacity": 150.0
+  },
+  {
+   "id": 30,
+   "a": 9,
+   "b": 10,
+   "capacity": 1000.0
+  },
+  {
+   "id": 31,
+   "a": 9,
+   "b": 17,
+   "capacity": 350.0
+  },
+  {
+   "id": 32,
+   "a": 9,
+   "b": 19,
+   "capacity": 350.0
+  },
+  {
+   "id": 33,
+   "a": 9,
+   "b": 20,
+   "capacity": 500.0
+  },
+  {
+   "id": 34,
+   "a": 10,
+   "b": 11,
+   "capacity": 600.0
+  },
+  {
+   "id": 35,
+   "a": 10,
+   "b": 21,
+   "capacity": 450.0
+  },
+  {
+   "id": 36,
+   "a": 10,
+   "b": 22,
+   "capacity": 250.0
+  },
+  {
+   "id": 37,
+   "a": 11,
+   "b": 23,
+   "capacity": 200.0
+  }
+ ],
+ "subs": [
+  {
+   "cust_id": 35184,
+   "name": "Damhnait",
+   "tariff": "Middle",
+   "node_id": 12,
+   "max": 50.0,
+   "min": 5.0,
+   "overridden": false
+  },
+  {
+   "cust_id": 40632,
+   "name": "Ilona",
+   "tariff": "Middle",
+   "node_id": 12,
+   "max": 50.0,
+   "min": 5.0,
+   "overridden": false
+  },
+  {
+   "cust_id": 46920,
+   "name": "Nancy",
+   "tariff": "Middle",
+   "node_id": 12,
+   "max": 50.0,
+   "min": 5.0,
+   "overridden": false
+  },
+  {
+   "cust_id": 51945,
+   "name": "Theora",
+   "tariff": "Middle",
+   "node_id": 12,
+   "max": 50.0,
+   "min": 5.0,
+   "overridden": false
+  },
+  {
+   "cust_id": 30353,
+   "name": "Anni",
+   "tariff": "Maxi",
+   "node_id": 13,
+   "max": 100.0,
+   "min": 10.0,
+   "overridden": false
+  },
+  {
+   "cust_id": 30601,
+   "name": "Ardith",
+   "tariff": "Maxi",
+   "node_id": 13,
+   "max": 100.0,
+   "min": 10.0,
+   "overridden": false
+  },
+  {
+   "cust_id": 33879,
+   "name": "Chaseyn",
+   "tariff": "Middle",
+   "node_id": 13,
+   "max": 50.0,
+   "min": 5.0,
+   "overridden": false
+  },
+  {
+   "cust_id": 46978,
+   "name": "Nascien",
+   "tariff": "Middle",
+   "node_id": 13,
+   "max": 50.0,
+   "min": 5.0,
+   "overridden": false
+  },
+  {
+   "cust_id": 51177,
+   "name": "Stod",
+   "tariff": "Middle",
+   "node_id": 13,
+   "max": 50.0,
+   "min": 5.0,
+   "overridden": false
+  },
+  {
+   "cust_id": 29147,
+   "name": "Ain",
+   "tariff": "Middle",
+   "node_id": 14,
+   "max": 50.0,
+   "min": 5.0,
+   "overridden": false
+  },
+  {
+   "cust_id": 29826,
+   "name": "Amad",
+   "tariff": "Mini",
+   "node_id": 14,
+   "max": 20.0,
+   "min": 2.0,
+   "overridden": false
+  },
+  {
+   "cust_id": 30511,
+   "name": "Aponivi",
+   "tariff": "Mini",
+   "node_id": 14,
+   "max": 20.0,
+   "min": 2.0,
+   "overridden": false
+  },
+  {
+   "cust_id": 35715,
+   "name": "Denisc",
+   "tariff": "Middle",
+   "node_id": 14,
+   "max": 50.0,
+   "min": 5.0,
+   "overridden": false
+  },
+  {
+   "cust_id": 36784,
+   "name": "Edson",
+   "tariff": "Middle",
+   "node_id": 14,
+   "max": 50.0,
+   "min": 5.0,
+   "overridden": false
+  },
+  {
+   "cust_id": 41077,
+   "name": "Jahi",
+   "tariff": "Mini",
+   "node_id": 14,
+   "max": 20.0,
+   "min": 2.0,
+   "overridden": false
+  },
+  {
+   "cust_id": 46203,
+   "name": "Mikel",
+   "tariff": "Maxi",
+   "node_id": 14,
+   "max": 100.0,
+   "min": 10.0,
+   "overridden": false
+  },
+  {
+   "cust_id": 32122,
+   "name": "Bhruic",
+   "tariff": "Mini",
+   "node_id": 15,
+   "max": 20.0,
+   "min": 2.0,
+   "overridden": false
+  },
+  {
+   "cust_id": 34285,
+   "name": "Clarrisa",
+   "tariff": "Middle",
+   "node_id": 15,
+   "max": 50.0,
+   "min": 5.0,
+   "overridden": false
+  },
+  {
+   "cust_id": 36023,
+   "name": "Diara",
+   "tariff": "Middle",
+   "node_id": 15,
+   "max": 50.0,
+   "min": 5.0,
+   "overridden": false
+  },
+  {
+   "cust_id": 39134,
+   "name": "Ginny",
+   "tariff": "Mini",
+   "node_id": 15,
+   "max": 20.0,
+   "min": 2.0,
+   "overridden": false
+  },
+  {
+   "cust_id": 44789,
+   "name": "Mac An Bhaillidh",
+   "tariff": "Middle",
+   "node_id": 15,
+   "max": 50.0,
+   "min": 5.0,
+   "overridden": false
+  },
+  {
+   "cust_id": 45857,
+   "name": "Mayne",
+   "tariff": "Middle",
+   "node_id": 15,
+   "max": 50.0,
+   "min": 5.0,
+   "overridden": false
+  },
+  {
+   "cust_id": 45966,
+   "name": "Melchoir",
+   "tariff": "Middle",
+   "node_id": 15,
+   "max": 50.0,
+   "min": 5.0,
+   "overridden": false
+  },
+  {
+   "cust_id": 47739,
+   "name": "Okello",
+   "tariff": "Mini",
+   "node_id": 15,
+   "max": 20.0,
+   "min": 2.0,
+   "overridden": false
+  },
+  {
+   "cust_id": 49049,
+   "name": "Ranica",
+   "tariff": "Maxi",
+   "node_id": 15,
+   "max": 100.0,
+   "min": 10.0,
+   "overridden": false
+  },
+  {
+   "cust_id": 50917,
+   "name": "Skyler",
+   "tariff": "Maxi",
+   "node_id": 15,
+   "max": 100.0,
+   "min": 10.0,
+   "overridden": false
+  },
+  {
+   "cust_id": 51102,
+   "name": "Stedman",
+   "tariff": "Maxi",
+   "node_id": 15,
+   "max": 100.0,
+   "min": 10.0,
+   "overridden": false
+  },
+  {
+   "cust_id": 53690,
+   "name": "Yagil",
+   "tariff": "Middle",
+   "node_id": 15,
+   "max": 50.0,
+   "min": 5.0,
+   "overridden": false
+  },
+  {
+   "cust_id": 29442,
+   "name": "Aleaha",
+   "tariff": "Maxi",
+   "node_id": 16,
+   "max": 100.0,
+   "min": 10.0,
+   "overridden": false
+  },
+  {
+   "cust_id": 35875,
+   "name": "Dete",
+   "tariff": "Maxi",
+   "node_id": 16,
+   "max": 100.0,
+   "min": 10.0,
+   "overridden": false
+  },
+  {
+   "cust_id": 36259,
+   "name": "Dorika",
+   "tariff": "Middle",
+   "node_id": 16,
+   "max": 50.0,
+   "min": 5.0,
+   "overridden": false
+  },
+  {
+   "cust_id": 38243,
+   "name": "Fitzhugh",
+   "tariff": "Maxi",
+   "node_id": 16,
+   "max": 100.0,
+   "min": 10.0,
+   "overridden": false
+  },
+  {
+   "cust_id": 45118,
+   "name": "Maisie",
+   "tariff": "Mini",
+   "node_id": 16,
+   "max": 20.0,
+   "min": 2.0,
+   "overridden": false
+  },
+  {
+   "cust_id": 45176,
+   "name": "Makya",
+   "tariff": "Middle",
+   "node_id": 16,
+   "max": 50.0,
+   "min": 5.0,
+   "overridden": false
+  },
+  {
+   "cust_id": 48300,
+   "name": "Paul",
+   "tariff": "Middle",
+   "node_id": 16,
+   "max": 50.0,
+   "min": 5.0,
+   "overridden": false
+  },
+  {
+   "cust_id": 49552,
+   "name": "Roderiga",
+   "tariff": "Mini",
+   "node_id": 16,
+   "max": 20.0,
+   "min": 2.0,
+   "overridden": false
+  },
+  {
+   "cust_id": 50057,
+   "name": "Salvador",
+   "tariff": "Middle",
+   "node_id": 16,
+   "max": 50.0,
+   "min": 5.0,
+   "overridden": false
+  },
+  {
+   "cust_id": 52823,
+   "name": "Veniamin",
+   "tariff": "Middle",
+   "node_id": 16,
+   "max": 50.0,
+   "min": 5.0,
+   "overridden": false
+  },
+  {
+   "cust_id": 40966,
+   "name": "Izusa",
+   "tariff": "Middle",
+   "node_id": 17,
+   "max": 50.0,
+   "min": 5.0,
+   "overridden": false
+  },
+  {
+   "cust_id": 44037,
+   "name": "Leone",
+   "tariff": "Maxi",
+   "node_id": 17,
+   "max": 100.0,
+   "min": 10.0,
+   "overridden": false
+  },
+  {
+   "cust_id": 44324,
+   "name": "Lisha",
+   "tariff": "Middle",
+   "node_id": 17,
+   "max": 50.0,
+   "min": 5.0,
+   "overridden": false
+  },
+  {
+   "cust_id": 44835,
+   "name": "Macdonald",
+   "tariff": "Middle",
+   "node_id": 17,
+   "max": 50.0,
+   "min": 5.0,
+   "overridden": false
+  },
+  {
+   "cust_id": 47904,
+   "name": "Orford",
+   "tariff": "Mini",
+   "node_id": 17,
+   "max": 20.0,
+   "min": 2.0,
+   "overridden": false
+  },
+  {
+   "cust_id": 49383,
+   "name": "Ricker",
+   "tariff": "Maxi",
+   "node_id": 17,
+   "max": 100.0,
+   "min": 10.0,
+   "overridden": false
+  },
+  {
+   "cust_id": 28751,
+   "name": "Adjatay",
+   "tariff": "Middle",
+   "node_id": 18,
+   "max": 50.0,
+   "min": 5.0,
+   "overridden": false
+  },
+  {
+   "cust_id": 41125,
+   "name": "Jakoba",
+   "tariff": "Middle",
+   "node_id": 18,
+   "max": 50.0,
+   "min": 5.0,
+   "overridden": false
+  },
+  {
+   "cust_id": 44122,
+   "name": "Leya",
+   "tariff": "Mini",
+   "node_id": 18,
+   "max": 20.0,
+   "min": 2.0,
+   "overridden": false
+  },
+  {
+   "cust_id": 48322,
+   "name": "Paytah",
+   "tariff": "Mini",
+   "node_id": 18,
+   "max": 20.0,
+   "min": 2.0,
+   "overridden": false
+  },
+  {
+   "cust_id": 51618,
+   "name": "Tasi",
+   "tariff": "Mini",
+   "node_id": 18,
+   "max": 20.0,
+   "min": 2.0,
+   "overridden": false
+  },
+  {
+   "cust_id": 29615,
+   "name": "Alix",
+   "tariff": "Maxi",
+   "node_id": 19,
+   "max": 100.0,
+   "min": 10.0,
+   "overridden": false
+  },
+  {
+   "cust_id": 30279,
+   "name": "Anita",
+   "tariff": "Maxi",
+   "node_id": 19,
+   "max": 100.0,
+   "min": 10.0,
+   "overridden": false
+  },
+  {
+   "cust_id": 36454,
+   "name": "Durane",
+   "tariff": "Maxi",
+   "node_id": 19,
+   "max": 100.0,
+   "min": 10.0,
+   "overridden": false
+  },
+  {
+   "cust_id": 43979,
+   "name": "Lema",
+   "tariff": "Middle",
+   "node_id": 19,
+   "max": 50.0,
+   "min": 5.0,
+   "overridden": false
+  },
+  {
+   "cust_id": 47632,
+   "name": "Odakota",
+   "tariff": "Maxi",
+   "node_id": 19,
+   "max": 100.0,
+   "min": 10.0,
+   "overridden": false
+  },
+  {
+   "cust_id": 31416,
+   "name": "Bac",
+   "tariff": "Middle",
+   "node_id": 20,
+   "max": 50.0,
+   "min": 5.0,
+   "overridden": false
+  },
+  {
+   "cust_id": 42014,
+   "name": "Josiah",
+   "tariff": "Middle",
+   "node_id": 20,
+   "max": 50.0,
+   "min": 5.0,
+   "overridden": false
+  },
+  {
+   "cust_id": 47218,
+   "name": "Neville",
+   "tariff": "Middle",
+   "node_id": 20,
+   "max": 50.0,
+   "min": 5.0,
+   "overridden": false
+  },
+  {
+   "cust_id": 47956,
+   "name": "Orpah",
+   "tariff": "Maxi",
+   "node_id": 20,
+   "max": 100.0,
+   "min": 10.0,
+   "overridden": false
+  },
+  {
+   "cust_id": 28292,
+   "name": "Aarika",
+   "tariff": "Middle",
+   "node_id": 21,
+   "max": 50.0,
+   "min": 5.0,
+   "overridden": false
+  },
+  {
+   "cust_id": 28539,
+   "name": "Achcauhtli",
+   "tariff": "Maxi",
+   "node_id": 21,
+   "max": 100.0,
+   "min": 10.0,
+   "overridden": false
+  },
+  {
+   "cust_id": 29644,
+   "name": "Allison",
+   "tariff": "Middle",
+   "node_id": 21,
+   "max": 50.0,
+   "min": 5.0,
+   "overridden": false
+  },
+  {
+   "cust_id": 33054,
+   "name": "Cadence",
+   "tariff": "Maxi",
+   "node_id": 21,
+   "max": 100.0,
+   "min": 10.0,
+   "overridden": false
+  },
+  {
+   "cust_id": 34272,
+   "name": "Clarine",
+   "tariff": "Mini",
+   "node_id": 21,
+   "max": 20.0,
+   "min": 2.0,
+   "overridden": false
+  },
+  {
+   "cust_id": 39094,
+   "name": "Gilleasbuig",
+   "tariff": "Middle",
+   "node_id": 21,
+   "max": 50.0,
+   "min": 5.0,
+   "overridden": false
+  },
+  {
+   "cust_id": 51776,
+   "name": "Temima",
+   "tariff": "Mini",
+   "node_id": 21,
+   "max": 20.0,
+   "min": 2.0,
+   "overridden": false
+  },
+  {
+   "cust_id": 28935,
+   "name": "Afra",
+   "tariff": "Middle",
+   "node_id": 22,
+   "max": 50.0,
+   "min": 5.0,
+   "overridden": false
+  },
+  {
+   "cust_id": 29840,
+   "name": "Amal",
+   "tariff": "Maxi",
+   "node_id": 22,
+   "max": 100.0,
+   "min": 10.0,
+   "overridden": false
+  },
+  {
+   "cust_id": 30075,
+   "name": "Analena",
+   "tariff": "Middle",
+   "node_id": 22,
+   "max": 50.0,
+   "min": 5.0,
+   "overridden": false
+  },
+  {
+   "cust_id": 37970,
+   "name": "Farrin",
+   "tariff": "Middle",
+   "node_id": 22,
+   "max": 50.0,
+   "min": 5.0,
+   "overridden": false
+  },
+  {
+   "cust_id": 39266,
+   "name": "Gormly",
+   "tariff": "Mini",
+   "node_id": 22,
+   "max": 20.0,
+   "min": 2.0,
+   "overridden": false
+  },
+  {
+   "cust_id": 42961,
+   "name": "Kentaro",
+   "tariff": "Mini",
+   "node_id": 22,
+   "max": 20.0,
+   "min": 2.0,
+   "overridden": false
+  },
+  {
+   "cust_id": 46323,
+   "name": "Mireya",
+   "tariff": "Middle",
+   "node_id": 22,
+   "max": 50.0,
+   "min": 5.0,
+   "overridden": false
+  },
+  {
+   "cust_id": 47840,
+   "name": "Onora",
+   "tariff": "Middle",
+   "node_id": 22,
+   "max": 50.0,
+   "min": 5.0,
+   "overridden": false
+  },
+  {
+   "cust_id": 53610,
+   "name": "Xalvadora",
+   "tariff": "Mini",
+   "node_id": 22,
+   "max": 20.0,
+   "min": 2.0,
+   "overridden": false
+  },
+  {
+   "cust_id": 28509,
+   "name": "Abydos",
+   "tariff": "Middle",
+   "node_id": 23,
+   "max": 50.0,
+   "min": 5.0,
+   "overridden": false
+  },
+  {
+   "cust_id": 31010,
+   "name": "Athaleyah",
+   "tariff": "Mini",
+   "node_id": 23,
+   "max": 20.0,
+   "min": 2.0,
+   "overridden": false
+  },
+  {
+   "cust_id": 42215,
+   "name": "Kadi",
+   "tariff": "Maxi",
+   "node_id": 23,
+   "max": 100.0,
+   "min": 10.0,
+   "overridden": false
+  },
+  {
+   "cust_id": 46117,
+   "name": "Meskhenet",
+   "tariff": "Middle",
+   "node_id": 23,
+   "max": 50.0,
+   "min": 5.0,
+   "overridden": false
+  },
+  {
+   "cust_id": 47290,
+   "name": "Nicolle",
+   "tariff": "Maxi",
+   "node_id": 23,
+   "max": 100.0,
+   "min": 10.0,
+   "overridden": false
+  },
+  {
+   "cust_id": 50282,
+   "name": "Seanachan",
+   "tariff": "Middle",
+   "node_id": 23,
+   "max": 50.0,
+   "min": 5.0,
+   "overridden": false
+  }
+ ]
+}
