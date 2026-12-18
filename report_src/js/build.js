@@ -434,7 +434,7 @@ const task5 = [
   callout("Важно.", "Модель составлена по общему смыслу задания, без конспекта ноябрьских занятий. Обозначения и состав ограничений нужно сверить с конспектом. Все ограничения собраны в функции `_build` в `task5/netcalc/model.py`."),
 ];
 
-// ---------------------------------------------------------------- заключение и декларация
+// ---------------------------------------------------------------- заключение
 const outro = [
   H1("Заключение"),
   ...table("Итоги", ["Задание", "Результат"], [
@@ -450,7 +450,7 @@ const outro = [
     ["task3/", "01_eav.sql, 02_fill_and_view.sql, 03_demo.sql, run.sh, results/demo.log"],
     ["task4/", "01_views.sql, 02_demo.sql, run.sh, results/demo.log"],
     ["task5/", "app.py, schema.sql, netcalc/, static/index.html, tests/, examples/, README.md"],
-    ["корень", "README.md, REPORT.md, AI_DECLARATION.md, pg.sh"],
+    ["корень", "README.md, REPORT.md, pg.sh"],
   ], [2, 8], { align: ["l", "l"] }),
   H1("Список использованных источников"),
   ...[
